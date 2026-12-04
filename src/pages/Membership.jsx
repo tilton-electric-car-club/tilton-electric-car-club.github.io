@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom'
 import twoCars from '../assets/photo-two-cars-charger.jpg'
 import twoCars640 from '../assets/photo-two-cars-charger-640.jpg'
+import { isOfferLive } from '../offer'
 
 export default function Membership() {
+  const offer = isOfferLive()
+
   return (
     <div className="page">
       <h1>Membership &amp; pricing</h1>
@@ -39,6 +42,36 @@ export default function Membership() {
         <figcaption>Both club cars at the charge point</figcaption>
       </figure>
 
+      {/* ── Offer: 50% off subscription, Jan–Mar 2027 (hides itself from 1 Apr 2027) ── */}
+      {offer && (
+        <section className="offer-banner" id="offer" aria-labelledby="offer-heading">
+          <h2 id="offer-heading">50% off* membership subscription for Jan, Feb &amp; March 2027</h2>
+          <p>
+            <em className="offer-strap">
+              Offer to new and existing members living in Tilton on the Hill and Halstead.
+            </em>
+          </p>
+          {/* DRAFT — club to confirm: how the 50% is applied (reduced payment,
+              refund or credit), when standard pricing resumes, and any further
+              terms. Selene's email of 3 Dec 2026 doesn't say. */}
+          <ul>
+            <li>
+              Join before the end of December 2026 to get the reduced subscription
+              for all three months.
+            </li>
+            <li>
+              During December the booking system will still show the standard
+              prices. The 50% reduction applies to the January, February and March
+              2027 subscriptions.
+            </li>
+            <li>
+              Only the monthly subscription is reduced. Hourly and day rates stay
+              the same.
+            </li>
+          </ul>
+        </section>
+      )}
+
       {/* ── Hire charges ──────────────────────────────────────────────────────── */}
       <div className="card" id="hire-charges">
         <h2>Hire charges for Driver Members</h2>
@@ -54,18 +87,39 @@ export default function Membership() {
           <tbody role="rowgroup">
             <tr role="row">
               <td role="cell" data-label="Plan">Frequent</td>
-              <td role="cell" data-label="Monthly fee">£30 / month</td>
+              <td role="cell" data-label="Monthly fee">
+                {offer ? (
+                  <span>
+                    £30 / <span className="offer-price"><span className="visually-hidden">offer price </span>£15*</span> month
+                  </span>
+                ) : (
+                  '£30 / month'
+                )}
+              </td>
               <td role="cell" data-label="Hourly rate">£5 / hour</td>
               <td role="cell" data-label="Day rate">£45 max. per 24 hrs</td>
             </tr>
             <tr role="row">
               <td role="cell" data-label="Plan">Infrequent</td>
-              <td role="cell" data-label="Monthly fee">£10 / month</td>
+              <td role="cell" data-label="Monthly fee">
+                {offer ? (
+                  <span>
+                    £10 / <span className="offer-price"><span className="visually-hidden">offer price </span>£5*</span> month
+                  </span>
+                ) : (
+                  '£10 / month'
+                )}
+              </td>
               <td role="cell" data-label="Hourly rate">£10 / hour</td>
               <td role="cell" data-label="Day rate">£70 max. per 24 hrs</td>
             </tr>
           </tbody>
         </table>
+        {offer && (
+          <p className="footnote offer-price" style={{ marginBottom: '0.875rem' }}>
+            * Offer price for January, February and March 2027 only.
+          </p>
+        )}
         <p>
           Membership covers either one person or two adults at the same address.
           Electricity, insurance, breakdown cover, MOT, and servicing are all included —

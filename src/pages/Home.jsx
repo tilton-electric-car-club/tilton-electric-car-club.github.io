@@ -4,6 +4,7 @@ import carTecc from '../assets/car-tecc.jpg'
 import carTecc700 from '../assets/car-tecc-700.jpg'
 import stripOpenRoad from '../assets/strip-open-road.jpg'
 import PhotoStrip from '../components/PhotoStrip'
+import { isOfferLive } from '../offer'
 
 /* Inline SVG icons — simple line style, consistent weight, brand colours via currentColor */
 function IconCar({ className }) {
@@ -133,6 +134,17 @@ export default function Home() {
           alt="A TECC member sitting in one of the club's electric cars, in TECC livery"
         />
       </figure>
+
+      {/* ── Offer: 50% off subscription, Jan–Mar 2027 (hides itself from 1 Apr 2027) ── */}
+      {isOfferLive() && (
+        <section className="offer-banner" aria-labelledby="offer-heading">
+          <h2 id="offer-heading">50% off membership subscription for Jan, Feb &amp; March 2027</h2>
+          <p>
+            <em className="offer-strap">Offer to new and existing members!</em>{' '}
+            See <Link to="/membership#offer">membership &amp; pricing</Link> for details.
+          </p>
+        </section>
+      )}
 
       {/* ── Wayfinding band ─────────────────────────────────────────────────── */}
       <nav className="wayfinding" aria-label="Find what you need">
