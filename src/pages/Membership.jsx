@@ -51,9 +51,9 @@ export default function Membership() {
               Offer to new and existing members living in Tilton on the Hill and Halstead.
             </em>
           </p>
-          {/* DRAFT — club to confirm: how the 50% is applied (reduced payment,
-              refund or credit), when standard pricing resumes, and any further
-              terms. Selene's email of 3 Dec 2026 doesn't say. */}
+          {/* How the discount is applied: confirmed by Selene with Darren, 8 Dec 2026.
+              DRAFT — club to confirm: when standard pricing resumes, and any
+              further terms. */}
           <ul>
             <li>
               Join before the end of December 2026 to get the reduced subscription
@@ -61,8 +61,9 @@ export default function Membership() {
             </li>
             <li>
               During December the booking system will still show the standard
-              prices. The 50% reduction applies to the January, February and March
-              2027 subscriptions.
+              prices. But even if you join in December, your first subscription
+              payment will be in January 2027 and the 50% off will be applied
+              automatically.
             </li>
             <li>
               Only the monthly subscription is reduced. Hourly and day rates stay
